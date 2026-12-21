@@ -1,15 +1,18 @@
-import { store } from '@/lib/data'
+import { redirect } from 'next/navigation'
+import { HttpError, listNotes } from '@/lib/dal'
 
-export const dynamic = 'force-dynamic'
-
-export default function Notes() {
+export default async function Notes() {
+  const notes = await listNotes().catch((e) => {
+    if (e instanceof HttpError) redirect('/login')
+    throw e
+  })
   return (
     <>
       <h1>Customer notes</h1>
-      {store.notes.map((n) => (
+      {notes.map((n) => (
         <div className="note" key={n.id}>
           <strong>{n.author}</strong>
-          <div dangerouslySetInnerHTML={{ __html: n.body }} />
+          <p>{n.body}</p>
         </div>
       ))}
     </>
