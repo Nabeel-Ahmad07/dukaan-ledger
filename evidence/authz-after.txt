@@ -1,0 +1,12 @@
+$ curl -s -w '\nHTTP %{http_code}\n' localhost:3000/api/customers
+{"error":"Not signed in"}
+HTTP 401
+
+$ curl -s -w '\nHTTP %{http_code}\n' -H 'x-middleware-subrequest: middleware:middleware:middleware:middleware:middleware' localhost:3000/api/customers
+{"error":"Not signed in"}
+HTTP 401
+
+$ curl -s -w '\nHTTP %{http_code}\n' -H "Cookie: $CH" localhost:3000/api/customers   # signed in as helper, not owner
+{"error":"Not allowed"}
+HTTP 403
+

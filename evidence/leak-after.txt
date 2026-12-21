@@ -1,0 +1,2 @@
+$ curl -s -H "Cookie: $CO" localhost:3000/dashboard | grep -oE '.{30}cnic.{25}' | head -2
+

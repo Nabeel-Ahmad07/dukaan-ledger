@@ -1,0 +1,8 @@
+$ curl -s -w '\nHTTP %{http_code}\n' -H "Cookie: $CO" -d '{"productId":"p1","quantity":-50,"price":1}' -H 'Content-Type: application/json' localhost:3000/api/sales
+{"sale":{"price":1,"productId":"p1","quantity":-50,"total":-50},"stockLeft":150}
+HTTP 201
+
+$ curl -s -w '\nHTTP %{http_code}\n' -H "Cookie: $CO" -d '{"productId":"p1","quantity":10}' -H 'Content-Type: application/json' localhost:3000/api/sales
+{"sale":{"price":180,"productId":"p1","quantity":10,"total":1800},"stockLeft":140}
+HTTP 201
+

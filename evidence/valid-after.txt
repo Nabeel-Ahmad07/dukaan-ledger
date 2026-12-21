@@ -1,0 +1,8 @@
+$ curl -s -w '\nHTTP %{http_code}\n' -H "Cookie: $CO" -d '{"productId":"p1","quantity":-50,"price":1}' -H 'Content-Type: application/json' localhost:3000/api/sales
+{"error":"Invalid input","fields":[{"field":"quantity","message":"Too small: expected number to be >0"},{"field":"","message":"Unrecognized key: \"price\""}]}
+HTTP 400
+
+$ curl -s -w '\nHTTP %{http_code}\n' -H "Cookie: $CO" -d '{"productId":"p1","quantity":10}' -H 'Content-Type: application/json' localhost:3000/api/sales
+{"sale":{"productId":"p1","quantity":10,"price":180,"total":1800},"stockLeft":90}
+HTTP 201
+

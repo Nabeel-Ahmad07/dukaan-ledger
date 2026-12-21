@@ -1,0 +1,12 @@
+$ curl -s -w '\nHTTP %{http_code}\n' localhost:3000/api/customers
+{"error":"Not signed in"}
+HTTP 401
+
+$ curl -s -w '\nHTTP %{http_code}\n' -H 'x-middleware-subrequest: middleware:middleware:middleware:middleware:middleware' localhost:3000/api/customers
+[{"id":"c1","name":"Imran Traders","phone":"0300-0000001","cnic":"00000-0000001-1","due":4200},{"id":"c2","name":"Sana Bakery","phone":"0300-0000002","cnic":"00000-0000002-2","due":1850}]
+HTTP 200
+
+$ curl -s -w '\nHTTP %{http_code}\n' -H "Cookie: $CH" localhost:3000/api/customers   # signed in as helper, not owner
+[{"id":"c1","name":"Imran Traders","phone":"0300-0000001","cnic":"00000-0000001-1","due":4200},{"id":"c2","name":"Sana Bakery","phone":"0300-0000002","cnic":"00000-0000002-2","due":1850}]
+HTTP 200
+

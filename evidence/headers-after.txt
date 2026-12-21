@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+X-Frame-Options: DENY
+X-Content-Type-Options: nosniff
+Referrer-Policy: strict-origin-when-cross-origin
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+Permissions-Policy: camera=(), microphone=(), geolocation=()
+content-security-policy: default-src 'self'; script-src 'self' 'nonce-NDU2ZGI1N2EtYjg3MC00M2YwLTkzOGYtNWViODA5MGQ2M2Jk' 'strict-dynamic'; style-src 'self' 'nonce-NDU2ZGI1N2EtYjg3MC00M2YwLTkzOGYtNWViODA5MGQ2M2Jk'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+Vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding
+Link: </_next/static/chunks/2yglr4ggt715c.css>; rel=preload; as="style"; nonce="NDU2ZGI1N2EtYjg3MC00M2YwLTkzOGYtNWViODA5MGQ2M2Jk"
+Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
+Content-Type: text/html; charset=utf-8
+Date: Mon, 21 Dec 2026 14:58:24 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
