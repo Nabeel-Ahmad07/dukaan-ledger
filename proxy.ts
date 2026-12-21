@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { COOKIE, readToken } from './lib/session'
 
-export async function middleware(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const session = await readToken(request.cookies.get(COOKIE)?.value)
   if (session) return NextResponse.next()
   if (request.nextUrl.pathname.startsWith('/api/')) {
