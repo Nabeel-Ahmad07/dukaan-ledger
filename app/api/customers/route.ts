@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server'
-import { store } from '@/lib/data'
+import { errorResponse } from '@/lib/api'
+import { listCustomers } from '@/lib/dal'
 
-// Relies on middleware.ts to block visitors who are not signed in.
 export async function GET() {
-  return NextResponse.json(store.customers)
+  try {
+    return NextResponse.json(await listCustomers()) // checks the owner role itself
+  } catch (error) {
+    return errorResponse(error)
+  }
 }
