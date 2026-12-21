@@ -1,8 +1,10 @@
+import { connection } from 'next/server'
 import './globals.css'
 
 export const metadata = { title: 'Dukaan Ledger' }
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  await connection() // render per request so scripts get the CSP nonce
   return (
     <html lang="en">
       <body>
