@@ -1,18 +1,18 @@
 'use client'
 import { useState } from 'react'
-import type { Customer } from '@/lib/data'
+import type { CustomerDTO } from '@/lib/dal'
 
-export default function CustomerTable({ customers }: { customers: Customer[] }) {
+export default function CustomerTable({ customers }: { customers: CustomerDTO[] }) {
   const [message, setMessage] = useState('')
 
-  async function remind(c: Customer) {
-    // The token is needed here, so it was given the NEXT_PUBLIC_ prefix.
-    const res = await fetch('https://graph.facebook.com/v21.0/me/messages', {
+  async function remind(c: CustomerDTO) {
+    const res = await fetch('/api/reminders', {
       method: 'POST',
-      headers: { Authorization: `Bearer ${process.env.NEXT_PUBLIC_WHATSAPP_TOKEN}` },
-      body: JSON.stringify({ to: c.phone, text: `Your balance is PKR ${c.due}` }),
-    }).catch(() => null)
-    setMessage(res?.ok ? 'Reminder sent' : 'Reminder failed')
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ customerId: c.id }),
+    })
+    const data = await res.json()
+    setMessage(res.ok ? `Reminder ${data.status}` : data.error)
   }
 
   return (
